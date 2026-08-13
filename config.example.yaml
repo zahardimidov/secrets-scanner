@@ -1,0 +1,42 @@
+# Пример конфигурации 
+# Использование: secret-scanner -config config.example.yaml ./src
+
+# Минимальная энтропия (бит) — в отчёт попадают только секреты с энтропией >= этого значения
+min_entropy: 3
+
+# Не заходить в эти файлы и директории (формат как в .gitignore)
+ignore:
+  - .git/
+  - node_modules/
+  - vendor/
+  - "*.min.js"
+  - "*.log"
+  - dist/
+  - build/
+
+# Учитывать .gitignore из корня сканируемой директории (добавляется к списку ignore)
+use_gitignore: true
+
+# Исключить из отчёта секреты по типу или по паттерну значения (regex)
+exclude_secrets:
+  # Исключить все секреты типа "Generic API Key"
+  - type: "Generic API Key"
+  # Исключить секреты, значение которых совпадает с regex
+  - value_pattern: "^(test|example|dummy|xxx)"
+  - value_pattern: "AKIAIOSFODNN7EXAMPLE"
+
+# Отключить встроенные детекторы по имени типа (меньше ложных срабатываний)
+disable:
+  - "Generic API Key"
+
+# Собственные детекторы: тип, ключевые слова в строке, regex для значения
+custom_detectors:
+  - type: "Stripe Secret Key"
+    keywords: ["stripe", "sk_live"]
+    pattern: "sk_live_[a-zA-Z0-9]{24,}"
+  - type: "Telegram Bot Token"
+    keywords: ["telegram", "bot", "token"]
+    pattern: "[0-9]{8,10}:[a-zA-Z0-9_-]{35}"
+  - type: "SendGrid API Key"
+    keywords: ["sendgrid", "sg."]
+    pattern: "SG\\.[a-zA-Z0-9_-]{22}\\.[a-zA-Z0-9_-]{43}"

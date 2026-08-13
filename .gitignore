@@ -1,0 +1,12 @@
+bin/
+*.exe
+*.out
+coverage.html
+coverage.out
+.DS_Store
+secret-scanner
+report.html
+*.html
+test_secrets.txt
+*.pdf
+examples/
